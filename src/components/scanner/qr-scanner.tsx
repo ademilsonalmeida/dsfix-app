@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Html5Qrcode } from "html5-qrcode";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
+import { Smartphone } from "lucide-react";
 
 interface QRScannerProps {
   onClose: () => void;
@@ -181,8 +182,9 @@ export function QRScanner({ onClose }: QRScannerProps) {
               className="w-full max-w-md rounded-lg overflow-hidden"
             />
             <div className="mt-6 bg-white bg-opacity-10 text-white px-6 py-4 rounded-lg max-w-md">
-              <p className="text-sm text-center">
-                📱 Posicione o QR Code dentro do quadrado
+              <p className="text-sm text-center flex items-center justify-center gap-2">
+                <Smartphone className="w-4 h-4" />
+                Posicione o QR Code dentro do quadrado
               </p>
               <p className="text-xs text-center mt-2 opacity-75">
                 A leitura é automática quando o código for detectado

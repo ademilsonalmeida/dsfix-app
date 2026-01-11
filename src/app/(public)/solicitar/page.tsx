@@ -18,7 +18,7 @@ export default function SolicitarPage() {
 
   const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!query.trim()) {
       setError("Digite algo para pesquisar");
       return;
@@ -48,11 +48,11 @@ export default function SolicitarPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8 px-4">
+    <div className="min-h-screen bg-gray-50 py-4 sm:py-8 px-4">
       <div className="max-w-4xl mx-auto">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold mb-2">Solicitar Manutenção</h1>
-          <p className="text-gray-600">
+        <div className="mb-6 sm:mb-8">
+          <h1 className="text-2xl sm:text-3xl font-bold mb-2">Solicitar Manutenção</h1>
+          <p className="text-sm sm:text-base text-gray-600">
             Pesquise o equipamento e descreva o problema
           </p>
         </div>
@@ -81,19 +81,13 @@ export default function SolicitarPage() {
                   </p>
                 </div>
 
-                {error && (
-                  <div className="text-red-600 text-sm bg-red-50 p-3 rounded">
-                    {error}
-                  </div>
-                )}
+                {error && <div className="text-red-600 text-sm bg-red-50 p-3 rounded">{error}</div>}
               </form>
             </div>
 
             {results.length > 0 && (
               <div className="bg-white p-6 rounded-lg shadow">
-                <h2 className="text-xl font-semibold mb-4">
-                  Resultados ({results.length})
-                </h2>
+                <h2 className="text-xl font-semibold mb-4">Resultados ({results.length})</h2>
                 <div className="grid gap-4">
                   {results.map((equipamento) => (
                     <div
@@ -102,9 +96,7 @@ export default function SolicitarPage() {
                       onClick={() => setSelectedEquipamento(equipamento)}
                     >
                       <div className="flex justify-between items-start mb-2">
-                        <h3 className="font-semibold text-lg">
-                          {equipamento.nome}
-                        </h3>
+                        <h3 className="font-semibold text-lg">{equipamento.nome}</h3>
                         <span className="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">
                           {equipamento.codigo}
                         </span>
@@ -117,9 +109,7 @@ export default function SolicitarPage() {
                           <strong>Categoria:</strong> {equipamento.categoria}
                         </p>
                         {equipamento.observacoes && (
-                          <p className="text-gray-500">
-                            {equipamento.observacoes}
-                          </p>
+                          <p className="text-gray-500">{equipamento.observacoes}</p>
                         )}
                       </div>
                       <Button variant="outline" className="w-full mt-3">

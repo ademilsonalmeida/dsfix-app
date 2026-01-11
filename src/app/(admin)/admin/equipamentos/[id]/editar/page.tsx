@@ -1,15 +1,15 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, use } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { EquipmentForm } from "@/components/forms/equipment-form";
 import { getEquipamentoById } from "@/lib/actions/equipamentos";
 import { toast } from "sonner";
 
 interface PageProps {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 }
 
 interface Equipamento {
@@ -22,13 +22,14 @@ interface Equipamento {
 }
 
 export default function EditarEquipamentoPage({ params }: PageProps) {
+  const { id } = use(params);
   const [equipamento, setEquipamento] = useState<Equipamento | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   const loadEquipamento = useCallback(async () => {
     setIsLoading(true);
     try {
-      const result = await getEquipamentoById(params.id);
+      const result = await getEquipamentoById(id);
       if (result.success && result.data) {
         setEquipamento(result.data as Equipamento);
       } else {
@@ -40,7 +41,7 @@ export default function EditarEquipamentoPage({ params }: PageProps) {
     } finally {
       setIsLoading(false);
     }
-  }, [params.id]);
+  }, [id]);
 
   useEffect(() => {
     loadEquipamento();
@@ -63,11 +64,11 @@ export default function EditarEquipamentoPage({ params }: PageProps) {
   }
 
   return (
-    <div className="min-h-screen p-8 bg-gray-50">
+    <div className="min-h-screen p-4 sm:p-6 lg:p-8 bg-gray-50">
       <div className="max-w-3xl mx-auto">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold">Editar Equipamento</h1>
-          <p className="text-gray-600 mt-2">
+        <div className="mb-6 sm:mb-8">
+          <h1 className="text-2xl sm:text-3xl font-bold">Editar Equipamento</h1>
+          <p className="text-sm sm:text-base text-gray-600 mt-2">
             {equipamento.nome} - {equipamento.codigo}
           </p>
         </div>

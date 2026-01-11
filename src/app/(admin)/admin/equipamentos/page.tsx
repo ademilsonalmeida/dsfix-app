@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
+import { useSession, signOut } from "next-auth/react";
 import { EquipmentList } from "@/components/admin/equipment-list";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -9,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import Link from "next/link";
 import { listAllEquipamentos, deactivateEquipamento } from "@/lib/actions/equipamentos";
 import { toast } from "sonner";
+import { LogOut } from "lucide-react";
 
 interface Equipment {
   id: string;
@@ -21,6 +23,7 @@ interface Equipment {
 }
 
 export default function EquipamentosPage() {
+  const { data: session } = useSession();
   const [equipamentos, setEquipamentos] = useState<Equipment[]>([]);
   const [filteredEquipamentos, setFilteredEquipamentos] = useState<Equipment[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -88,46 +91,62 @@ export default function EquipamentosPage() {
   };
 
   return (
-    <div className="min-h-screen p-8 bg-gray-50">
+    <div className="min-h-screen p-4 sm:p-6 lg:p-8 bg-gray-50">
       <div className="max-w-7xl mx-auto">
-        <div className="mb-8 flex justify-between items-center">
-          <div>
-            <h1 className="text-3xl font-bold">Gerenciar Equipamentos</h1>
-            <p className="text-gray-600 mt-2">
-              Cadastre equipamentos e gere QR Codes
-            </p>
+        <div className="mb-6 sm:mb-8">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
+            <div>
+              <h1 className="text-2xl sm:text-3xl font-bold">Gerenciar Equipamentos</h1>
+              <p className="text-sm sm:text-base text-gray-600 mt-2">
+                Cadastre equipamentos e gere QR Codes
+                {session?.user?.name && <span className="ml-2">• {session.user.name}</span>}
+              </p>
+            </div>
+            <Button
+              variant="ghost"
+              onClick={() => signOut({ callbackUrl: "/admin/login" })}
+              className="w-full sm:w-auto text-gray-600 hover:text-gray-900"
+            >
+              <LogOut className="w-4 h-4 mr-2" />
+              Sair
+            </Button>
           </div>
-          <Link href="/admin/equipamentos/novo">
-            <Button>Novo Equipamento</Button>
-          </Link>
+          <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+            <Link href="/admin" className="w-full sm:w-auto">
+              <Button variant="outline" className="w-full sm:w-auto">Voltar ao Dashboard</Button>
+            </Link>
+            <Link href="/admin/equipamentos/novo" className="w-full sm:w-auto">
+              <Button className="w-full sm:w-auto">Novo Equipamento</Button>
+            </Link>
+          </div>
         </div>
 
         {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
           <Card>
-            <CardHeader>
-              <CardTitle className="text-lg">Total de Equipamentos</CardTitle>
+            <CardHeader className="pb-3">
+              <CardTitle className="text-base sm:text-lg">Total de Equipamentos</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-3xl font-bold text-gray-700">{stats.total}</p>
+              <p className="text-2xl sm:text-3xl font-bold text-gray-700">{stats.total}</p>
             </CardContent>
           </Card>
 
           <Card>
-            <CardHeader>
-              <CardTitle className="text-lg">Equipamentos Ativos</CardTitle>
+            <CardHeader className="pb-3">
+              <CardTitle className="text-base sm:text-lg">Equipamentos Ativos</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-3xl font-bold text-green-600">{stats.ativos}</p>
+              <p className="text-2xl sm:text-3xl font-bold text-green-600">{stats.ativos}</p>
             </CardContent>
           </Card>
 
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-lg">Equipamentos Inativos</CardTitle>
+          <Card className="sm:col-span-2 lg:col-span-1">
+            <CardHeader className="pb-3">
+              <CardTitle className="text-base sm:text-lg">Equipamentos Inativos</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-3xl font-bold text-gray-500">{stats.inativos}</p>
+              <p className="text-2xl sm:text-3xl font-bold text-gray-500">{stats.inativos}</p>
             </CardContent>
           </Card>
         </div>
@@ -174,10 +193,7 @@ export default function EquipamentosPage() {
                 <p className="text-gray-500">Carregando equipamentos...</p>
               </div>
             ) : (
-              <EquipmentList
-                equipamentos={filteredEquipamentos}
-                onDeactivate={handleDeactivate}
-              />
+              <EquipmentList equipamentos={filteredEquipamentos} onDeactivate={handleDeactivate} />
             )}
           </CardContent>
         </Card>

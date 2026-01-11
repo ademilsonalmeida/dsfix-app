@@ -9,8 +9,12 @@ import {
   type CreateEquipmentInput,
   type UpdateEquipmentInput
 } from "@/lib/validations/equipment";
+import { revalidatePath } from "next/cache";
+import { unstable_noStore as noStore } from "next/cache";
 
 export async function searchEquipamentos(query: string) {
+  noStore(); // Desabilita o cache para sempre buscar dados atualizados
+
   try {
     if (!query || query.trim().length < 2) {
       return { success: true, data: [] };
@@ -39,6 +43,8 @@ export async function searchEquipamentos(query: string) {
 }
 
 export async function getEquipamentoByCodigo(codigo: string) {
+  noStore(); // Desabilita o cache para sempre buscar dados atualizados
+
   try {
     const equipamento = await db.query.equipamentos.findFirst({
       where: eq(equipamentos.codigo, codigo),
@@ -62,6 +68,8 @@ export async function getEquipamentoByCodigo(codigo: string) {
 // Admin Equipment Management
 
 export async function listAllEquipamentos(includeInactive = false) {
+  noStore(); // Desabilita o cache para sempre buscar dados atualizados
+
   try {
     const results = await db.query.equipamentos.findMany({
       where: includeInactive ? undefined : eq(equipamentos.ativo, true),
@@ -76,6 +84,8 @@ export async function listAllEquipamentos(includeInactive = false) {
 }
 
 export async function getEquipamentoById(id: string) {
+  noStore(); // Desabilita o cache para sempre buscar dados atualizados
+
   try {
     const equipamento = await db.query.equipamentos.findFirst({
       where: eq(equipamentos.id, id),
@@ -199,6 +209,15 @@ export async function updateEquipamento(data: UpdateEquipamentoData) {
 
 export async function deactivateEquipamento(id: string) {
   try {
+    // Verificar se o equipamento existe antes de atualizar
+    const equipamentoExistente = await db.query.equipamentos.findFirst({
+      where: eq(equipamentos.id, id),
+    });
+
+    if (!equipamentoExistente) {
+      return { success: false, error: "Equipamento não encontrado" };
+    }
+
     const [updated] = await db
       .update(equipamentos)
       .set({
@@ -211,6 +230,9 @@ export async function deactivateEquipamento(id: string) {
     if (!updated) {
       return { success: false, error: "Equipamento não encontrado" };
     }
+
+    // Revalidar o cache do Next.js para garantir que a UI seja atualizada
+    revalidatePath("/admin/equipamentos");
 
     return { success: true, data: updated };
   } catch (error) {

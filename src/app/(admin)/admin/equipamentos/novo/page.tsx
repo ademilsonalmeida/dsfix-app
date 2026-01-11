@@ -3,11 +3,11 @@ import { EquipmentForm } from "@/components/forms/equipment-form";
 
 export default function NovoEquipamentoPage() {
   return (
-    <div className="min-h-screen p-8 bg-gray-50">
+    <div className="min-h-screen p-4 sm:p-6 lg:p-8 bg-gray-50">
       <div className="max-w-3xl mx-auto">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold">Novo Equipamento</h1>
-          <p className="text-gray-600 mt-2">
+        <div className="mb-6 sm:mb-8">
+          <h1 className="text-2xl sm:text-3xl font-bold">Novo Equipamento</h1>
+          <p className="text-sm sm:text-base text-gray-600 mt-2">
             Cadastre um novo equipamento no sistema
           </p>
         </div>

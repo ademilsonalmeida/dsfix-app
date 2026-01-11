@@ -1,6 +1,7 @@
 import { getRequestById } from "@/lib/actions/requests";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { AlertTriangle, CheckCircle } from "lucide-react";
 
 interface PageProps {
   params: Promise<{
@@ -17,7 +18,9 @@ export default async function ConfirmacaoPage({ params }: PageProps) {
       <div className="min-h-screen bg-gray-50 py-8 px-4">
         <div className="max-w-2xl mx-auto">
           <div className="bg-white p-8 rounded-lg shadow text-center">
-            <div className="text-red-600 text-5xl mb-4">⚠️</div>
+            <div className="flex justify-center mb-4">
+              <AlertTriangle className="w-16 h-16 text-red-600" />
+            </div>
             <h1 className="text-2xl font-bold mb-2">Solicitação Não Encontrada</h1>
             <p className="text-gray-600 mb-6">
               {result.error || "A solicitação não foi encontrada no sistema."}
@@ -46,33 +49,35 @@ export default async function ConfirmacaoPage({ params }: PageProps) {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8 px-4">
+    <div className="min-h-screen bg-gray-50 py-4 sm:py-8 px-4">
       <div className="max-w-2xl mx-auto">
-        <div className="bg-white p-8 rounded-lg shadow">
-          <div className="text-center mb-8">
-            <div className="text-green-600 text-6xl mb-4">✓</div>
-            <h1 className="text-3xl font-bold mb-2">Solicitação Enviada!</h1>
-            <p className="text-gray-600">
+        <div className="bg-white p-4 sm:p-6 lg:p-8 rounded-lg shadow">
+          <div className="text-center mb-6 sm:mb-8">
+            <div className="flex justify-center mb-3 sm:mb-4">
+              <CheckCircle className="w-16 h-16 sm:w-20 sm:h-20 text-green-600" />
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-bold mb-2">Solicitação Enviada!</h1>
+            <p className="text-sm sm:text-base text-gray-600">
               Sua solicitação foi registrada com sucesso
             </p>
           </div>
 
-          <div className="bg-blue-50 p-6 rounded-lg mb-6">
+          <div className="bg-blue-50 p-4 sm:p-6 rounded-lg mb-4 sm:mb-6">
             <div className="text-center">
-              <p className="text-sm text-gray-600 mb-1">Número da Solicitação</p>
-              <p className="text-3xl font-bold text-blue-600">{request.numero}</p>
+              <p className="text-xs sm:text-sm text-gray-600 mb-1">Número da Solicitação</p>
+              <p className="text-2xl sm:text-3xl font-bold text-blue-600 break-all">{request.numero}</p>
               <p className="text-xs text-gray-500 mt-2">
                 Guarde este número para referência futura
               </p>
             </div>
           </div>
 
-          <div className="space-y-4 mb-8">
+          <div className="space-y-3 sm:space-y-4 mb-6 sm:mb-8">
             <div>
-              <h3 className="font-semibold text-lg mb-3">Detalhes da Solicitação</h3>
+              <h3 className="font-semibold text-base sm:text-lg mb-3">Detalhes da Solicitação</h3>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 text-sm">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 text-sm">
               <div>
                 <p className="text-gray-600 mb-1">Equipamento</p>
                 <p className="font-semibold">{request.equipamento?.nome}</p>
@@ -148,7 +153,7 @@ export default async function ConfirmacaoPage({ params }: PageProps) {
             </ul>
           </div>
 
-          <div className="mt-8 flex gap-4">
+          <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4">
             <Link href="/solicitar" className="flex-1">
               <Button variant="outline" className="w-full">
                 Nova Solicitação

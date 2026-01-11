@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, use } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { QRCodeDisplay } from "@/components/admin/qrcode-display";
 import { getEquipamentoById } from "@/lib/actions/equipamentos";
@@ -9,9 +9,9 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
 interface PageProps {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 }
 
 interface Equipamento {
@@ -22,6 +22,7 @@ interface Equipamento {
 }
 
 export default function QRCodePage({ params }: PageProps) {
+  const { id } = use(params);
   const router = useRouter();
   const [equipamento, setEquipamento] = useState<Equipamento | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -30,7 +31,7 @@ export default function QRCodePage({ params }: PageProps) {
   const loadEquipamento = useCallback(async () => {
     setIsLoading(true);
     try {
-      const result = await getEquipamentoById(params.id);
+      const result = await getEquipamentoById(id);
       if (result.success && result.data) {
         setEquipamento(result.data as Equipamento);
       } else {
@@ -42,7 +43,7 @@ export default function QRCodePage({ params }: PageProps) {
     } finally {
       setIsLoading(false);
     }
-  }, [params.id]);
+  }, [id]);
 
   useEffect(() => {
     // Get base URL from browser
@@ -69,16 +70,16 @@ export default function QRCodePage({ params }: PageProps) {
   }
 
   return (
-    <div className="min-h-screen p-8 bg-gray-50">
+    <div className="min-h-screen p-4 sm:p-6 lg:p-8 bg-gray-50">
       <div className="max-w-2xl mx-auto">
-        <div className="mb-8 flex justify-between items-center print:hidden">
+        <div className="mb-6 sm:mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 print:hidden">
           <div>
-            <h1 className="text-3xl font-bold">QR Code</h1>
-            <p className="text-gray-600 mt-2">
+            <h1 className="text-2xl sm:text-3xl font-bold">QR Code</h1>
+            <p className="text-sm sm:text-base text-gray-600 mt-2">
               {equipamento.nome}
             </p>
           </div>
-          <Button variant="outline" onClick={() => router.back()}>
+          <Button variant="outline" onClick={() => router.back()} className="w-full sm:w-auto">
             Voltar
           </Button>
         </div>

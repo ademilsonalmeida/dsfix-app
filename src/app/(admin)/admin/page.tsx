@@ -1,6 +1,6 @@
 "use client";
 
-import { useSession } from "next-auth/react";
+import { useSession, signOut } from "next-auth/react";
 import { useEffect, useState, useCallback } from "react";
 import { RequestsList } from "@/components/admin/requests-list";
 import { RequestFilters } from "@/components/admin/request-filters";
@@ -9,6 +9,7 @@ import { getRequests, getRequestDetail, getAdminUsers, type RequestFilters as Fi
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { Package, LogOut } from "lucide-react";
 
 interface Request {
   id: string;
@@ -163,41 +164,51 @@ export default function AdminDashboard() {
   };
 
   return (
-    <div className="min-h-screen p-8 bg-gray-50">
+    <div className="min-h-screen p-4 sm:p-6 lg:p-8 bg-gray-50">
       <div className="max-w-7xl mx-auto">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold">Dashboard Admin</h1>
-          <p className="text-gray-600 mt-2">
-            Bem-vindo{session?.user?.name ? `, ${session.user.name}` : ""}!
-          </p>
+        <div className="mb-6 sm:mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-bold">Dashboard Admin</h1>
+            <p className="text-sm sm:text-base text-gray-600 mt-2">
+              Bem-vindo{session?.user?.name ? `, ${session.user.name}` : ""}!
+            </p>
+          </div>
+          <Button
+            variant="outline"
+            onClick={() => signOut({ callbackUrl: "/admin/login" })}
+            className="w-full sm:w-auto"
+          >
+            <LogOut className="w-4 h-4 mr-2" />
+            Sair
+          </Button>
         </div>
 
         {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
           <Card>
-            <CardHeader>
-              <CardTitle className="text-lg">Solicitações Pendentes</CardTitle>
+            <CardHeader className="pb-3">
+              <CardTitle className="text-base sm:text-lg">Solicitações Pendentes</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-3xl font-bold text-blue-600">{stats.pendente}</p>
+              <p className="text-2xl sm:text-3xl font-bold text-blue-600">{stats.pendente}</p>
             </CardContent>
           </Card>
 
           <Card>
-            <CardHeader>
-              <CardTitle className="text-lg">Em Andamento</CardTitle>
+            <CardHeader className="pb-3">
+              <CardTitle className="text-base sm:text-lg">Em Andamento</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-3xl font-bold text-yellow-600">{stats.emAndamento}</p>
+              <p className="text-2xl sm:text-3xl font-bold text-yellow-600">{stats.emAndamento}</p>
             </CardContent>
           </Card>
 
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-lg">Total de Solicitações</CardTitle>
+          <Card className="sm:col-span-2 lg:col-span-1">
+            <CardHeader className="pb-3">
+              <CardTitle className="text-base sm:text-lg">Total de Solicitações</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-3xl font-bold text-gray-700">{stats.total}</p>
+              <p className="text-2xl sm:text-3xl font-bold text-gray-700">{stats.total}</p>
             </CardContent>
           </Card>
         </div>
@@ -205,14 +216,14 @@ export default function AdminDashboard() {
         {/* Quick Actions */}
         <Card className="mb-6">
           <CardHeader>
-            <CardTitle>Ações Rápidas</CardTitle>
+            <CardTitle className="text-base sm:text-lg">Ações Rápidas</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
               <Link href="/admin/equipamentos">
-                <Button variant="outline" className="w-full h-20 flex flex-col items-center justify-center gap-2">
-                  <span className="text-2xl">📦</span>
-                  <span className="font-semibold">Gerenciar Equipamentos</span>
+                <Button variant="outline" className="w-full h-16 sm:h-20 flex flex-col items-center justify-center gap-2">
+                  <Package className="w-6 h-6 sm:w-8 sm:h-8 text-primary" />
+                  <span className="text-sm sm:text-base font-semibold">Gerenciar Equipamentos</span>
                 </Button>
               </Link>
             </div>
