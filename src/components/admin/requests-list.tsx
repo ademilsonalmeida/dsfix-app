@@ -37,7 +37,12 @@ export function RequestsList({ requests, onRequestClick }: RequestsListProps) {
 
     const colorClass = colors[status as keyof typeof colors] || colors.PENDENTE;
     return (
-      <span className={"inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold " + colorClass}>
+      <span
+        className={
+          "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold " +
+          colorClass
+        }
+      >
         {status.replace("_", " ")}
       </span>
     );
@@ -52,7 +57,12 @@ export function RequestsList({ requests, onRequestClick }: RequestsListProps) {
 
     const colorClass = colors[urgencia as keyof typeof colors] || colors.MEDIA;
     return (
-      <span className={"inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold " + colorClass}>
+      <span
+        className={
+          "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold " +
+          colorClass
+        }
+      >
         {urgencia}
       </span>
     );
