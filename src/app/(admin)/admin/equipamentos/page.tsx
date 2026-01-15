@@ -91,13 +91,13 @@ export default function EquipamentosPage() {
   };
 
   return (
-    <div className="min-h-screen p-4 sm:p-6 lg:p-8 bg-gray-50">
+    <div className="min-h-screen p-4 sm:p-6 lg:p-8 bg-background">
       <div className="max-w-7xl mx-auto">
         <div className="mb-6 sm:mb-8">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
             <div>
-              <h1 className="text-2xl sm:text-3xl font-bold">Gerenciar Equipamentos</h1>
-              <p className="text-sm sm:text-base text-gray-600 mt-2">
+              <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Gerenciar Equipamentos</h1>
+              <p className="text-sm sm:text-base text-muted-foreground mt-2">
                 Cadastre equipamentos e gere QR Codes
                 {session?.user?.name && <span className="ml-2">• {session.user.name}</span>}
               </p>
@@ -105,7 +105,7 @@ export default function EquipamentosPage() {
             <Button
               variant="ghost"
               onClick={() => signOut({ callbackUrl: "/admin/login" })}
-              className="w-full sm:w-auto text-gray-600 hover:text-gray-900"
+              className="w-full sm:w-auto"
             >
               <LogOut className="w-4 h-4 mr-2" />
               Sair

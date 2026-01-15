@@ -49,26 +49,26 @@ export default function EditarEquipamentoPage({ params }: PageProps) {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen p-8 bg-gray-50 flex items-center justify-center">
-        <p className="text-gray-500">Carregando equipamento...</p>
+      <div className="min-h-screen p-8 bg-background flex items-center justify-center">
+        <p className="text-muted-foreground">Carregando equipamento...</p>
       </div>
     );
   }
 
   if (!equipamento) {
     return (
-      <div className="min-h-screen p-8 bg-gray-50 flex items-center justify-center">
-        <p className="text-gray-500">Equipamento não encontrado</p>
+      <div className="min-h-screen p-8 bg-background flex items-center justify-center">
+        <p className="text-muted-foreground">Equipamento não encontrado</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen p-4 sm:p-6 lg:p-8 bg-gray-50">
+    <div className="min-h-screen p-4 sm:p-6 lg:p-8 bg-background">
       <div className="max-w-3xl mx-auto">
         <div className="mb-6 sm:mb-8">
-          <h1 className="text-2xl sm:text-3xl font-bold">Editar Equipamento</h1>
-          <p className="text-sm sm:text-base text-gray-600 mt-2">
+          <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Editar Equipamento</h1>
+          <p className="text-sm sm:text-base text-muted-foreground mt-2">
             {equipamento.nome} - {equipamento.codigo}
           </p>
         </div>
