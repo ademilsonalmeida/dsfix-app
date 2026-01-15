@@ -4,59 +4,60 @@
 
 @layer base {
   :root {
-    /* Tema baseado no Trivu - Cor primária: #4f5dc8 */
+    /* Tema baseado no Acorn - Light Blue (#2499e3, #50c6db) */
     --background: 0 0% 100%;
-    --foreground: 233 53% 15%;
+    --foreground: 0 0% 31%; /* #4e4e4e */
     --card: 0 0% 100%;
-    --card-foreground: 233 53% 15%;
+    --card-foreground: 0 0% 31%;
     --popover: 0 0% 100%;
-    --popover-foreground: 233 53% 15%;
-    --primary: 233 53% 55%;
+    --popover-foreground: 0 0% 31%;
+    --primary: 202 78% 55%; /* #2499e3 */
     --primary-foreground: 0 0% 100%;
-    --secondary: 233 25% 95%;
-    --secondary-foreground: 233 53% 25%;
-    --muted: 220 14% 96%;
-    --muted-foreground: 220 9% 46%;
-    --accent: 233 53% 95%;
-    --accent-foreground: 233 53% 25%;
+    --secondary: 187 63% 58%; /* #50c6db */
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 95%; /* #f1f1f1 */
+    --muted-foreground: 0 0% 49%; /* #7c7c7c */
+    --accent: 187 63% 92%;
+    --accent-foreground: 202 78% 35%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 233 53% 55%;
+    --border: 0 0% 90%; /* #e6e6e6 */
+    --input: 0 0% 90%;
+    --ring: 202 78% 55%;
     --radius: 0.75rem;
-    --chart-1: 233 53% 55%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
+    --chart-1: 202 78% 55%;
+    --chart-2: 187 63% 58%;
+    --chart-3: 216 77% 42%; /* #1859bb */
+    --chart-4: 240 57% 33%; /* #2a2c7c */
+    --chart-5: 173 58% 39%;
   }
 
   .dark {
-    --background: 233 53% 10%;
-    --foreground: 0 0% 98%;
-    --card: 233 45% 15%;
-    --card-foreground: 0 0% 98%;
-    --popover: 233 45% 15%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 233 53% 60%;
+    /* Tema escuro baseado no Acorn */
+    --background: 220 15% 12%;
+    --foreground: 0 0% 95%;
+    --card: 220 15% 15%;
+    --card-foreground: 0 0% 95%;
+    --popover: 220 15% 15%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 202 78% 60%; /* Versão levemente mais clara do #2499e3 */
     --primary-foreground: 0 0% 100%;
-    --secondary: 233 25% 20%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 233 20% 20%;
-    --muted-foreground: 220 9% 65%;
-    --accent: 233 25% 20%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62% 50%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 233 20% 25%;
-    --input: 233 20% 25%;
-    --ring: 233 53% 60%;
-    --chart-1: 233 53% 60%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
+    --secondary: 187 63% 63%; /* Versão levemente mais clara do #50c6db */
+    --secondary-foreground: 0 0% 100%;
+    --muted: 220 15% 20%;
+    --muted-foreground: 0 0% 69%; /* #afafaf */
+    --accent: 187 63% 25%;
+    --accent-foreground: 187 63% 80%;
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 15% 25%;
+    --input: 220 15% 25%;
+    --ring: 202 78% 60%;
+    --chart-1: 202 78% 60%;
+    --chart-2: 187 63% 63%;
+    --chart-3: 216 77% 55%;
+    --chart-4: 240 57% 50%;
+    --chart-5: 173 58% 50%;
   }
 }
 
@@ -71,13 +72,13 @@
 }
 
 @layer utilities {
-  /* Sombras suaves modernas */
+  /* Sombras suaves modernas - Acorn style */
   .shadow-soft {
-    box-shadow: 0 2px 8px rgba(79, 93, 200, 0.08);
+    box-shadow: 0 2px 8px rgba(36, 153, 227, 0.08);
   }
 
   .shadow-soft-lg {
-    box-shadow: 0 4px 16px rgba(79, 93, 200, 0.12);
+    box-shadow: 0 4px 16px rgba(36, 153, 227, 0.12);
   }
 
   /* Transições suaves */
@@ -85,8 +86,12 @@
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  /* Gradientes sutis */
+  /* Gradientes sutis - Acorn colors */
   .bg-gradient-primary {
-    background: linear-gradient(135deg, hsl(233, 53%, 55%) 0%, hsl(233, 53%, 45%) 100%);
+    background: linear-gradient(135deg, hsl(202, 78%, 55%) 0%, hsl(202, 78%, 45%) 100%);
+  }
+
+  .bg-gradient-secondary {
+    background: linear-gradient(135deg, hsl(187, 63%, 58%) 0%, hsl(187, 63%, 48%) 100%);
   }
 }
