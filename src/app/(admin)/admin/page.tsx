@@ -164,12 +164,12 @@ export default function AdminDashboard() {
   };
 
   return (
-    <div className="min-h-screen p-4 sm:p-6 lg:p-8 bg-gray-50">
+    <div className="min-h-screen p-4 sm:p-6 lg:p-8 bg-muted">
       <div className="max-w-7xl mx-auto">
         <div className="mb-6 sm:mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
             <h1 className="text-2xl sm:text-3xl font-bold">Dashboard Admin</h1>
-            <p className="text-sm sm:text-base text-gray-600 mt-2">
+            <p className="text-sm sm:text-base text-muted-foreground mt-2">
               Bem-vindo{session?.user?.name ? `, ${session.user.name}` : ""}!
             </p>
           </div>
@@ -190,7 +190,7 @@ export default function AdminDashboard() {
               <CardTitle className="text-base sm:text-lg">Solicitações Pendentes</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-2xl sm:text-3xl font-bold text-blue-600">{stats.pendente}</p>
+              <p className="text-2xl sm:text-3xl font-bold text-primary">{stats.pendente}</p>
             </CardContent>
           </Card>
 
@@ -199,7 +199,7 @@ export default function AdminDashboard() {
               <CardTitle className="text-base sm:text-lg">Em Andamento</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-2xl sm:text-3xl font-bold text-yellow-600">{stats.emAndamento}</p>
+              <p className="text-2xl sm:text-3xl font-bold text-accent-foreground">{stats.emAndamento}</p>
             </CardContent>
           </Card>
 
@@ -208,7 +208,7 @@ export default function AdminDashboard() {
               <CardTitle className="text-base sm:text-lg">Total de Solicitações</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-2xl sm:text-3xl font-bold text-gray-700">{stats.total}</p>
+              <p className="text-2xl sm:text-3xl font-bold text-foreground">{stats.total}</p>
             </CardContent>
           </Card>
         </div>
@@ -248,7 +248,7 @@ export default function AdminDashboard() {
           <CardContent>
             {isLoading ? (
               <div className="text-center py-12">
-                <p className="text-gray-500">Carregando solicitações...</p>
+                <p className="text-muted-foreground">Carregando solicitações...</p>
               </div>
             ) : (
               <RequestsList

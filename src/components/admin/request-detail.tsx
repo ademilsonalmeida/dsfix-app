@@ -105,12 +105,12 @@ export function RequestDetail({ request, adminUsers, onClose, onUpdate }: Reques
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
-        <div className="sticky top-0 bg-white border-b p-6 flex justify-between items-center">
+    <div className="fixed inset-0 bg-background/50 flex items-center justify-center z-50 p-4">
+      <div className="bg-card rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+        <div className="sticky top-0 bg-card border-b p-6 flex justify-between items-center">
           <div>
             <h2 className="text-2xl font-bold">Detalhes da Solicitação</h2>
-            <p className="text-gray-600">{request.numero}</p>
+            <p className="text-muted-foreground">{request.numero}</p>
           </div>
           <Button variant="outline" onClick={onClose}>
             Fechar

@@ -13,25 +13,25 @@ export default function HomePage() {
     <>
       {showScanner && <QRScanner onClose={() => setShowScanner(false)} />}
 
-      <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white">
+      <div className="min-h-screen bg-gradient-to-b from-accent to-background">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16">
           <div className="text-center mb-8 sm:mb-12">
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-3 sm:mb-4 text-gray-900">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-3 sm:mb-4 text-foreground">
               Sistema de Manutenção
             </h1>
-            <p className="text-base sm:text-lg lg:text-xl text-gray-600 px-4">
+            <p className="text-base sm:text-lg lg:text-xl text-muted-foreground px-4">
               Solicite manutenção de equipamentos de forma rápida e fácil
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 lg:gap-8 mb-8 sm:mb-12">
-            <div className="bg-white p-6 sm:p-8 rounded-lg shadow-lg">
+            <div className="bg-card p-6 sm:p-8 rounded-lg shadow-lg">
               <div className="text-center mb-4 sm:mb-6">
                 <div className="flex justify-center mb-3 sm:mb-4">
                   <Smartphone className="w-12 h-12 sm:w-16 sm:h-16 text-primary" />
                 </div>
                 <h2 className="text-xl sm:text-2xl font-semibold mb-2">Escaneie o QR Code</h2>
-                <p className="text-sm sm:text-base text-gray-600 mb-4">
+                <p className="text-sm sm:text-base text-muted-foreground mb-4">
                   Use a câmera do dispositivo para escanear o QR Code do equipamento
                 </p>
               </div>
@@ -39,7 +39,7 @@ export default function HomePage() {
                 <Camera className="w-5 h-5 mr-2" />
                 Abrir Scanner
               </Button>
-              <div className="bg-blue-50 p-4 rounded text-sm text-gray-700">
+              <div className="bg-accent p-4 rounded text-sm text-accent-foreground">
                 <p className="font-semibold mb-2">Como usar:</p>
                 <ol className="list-decimal list-inside space-y-1">
                   <li>Clique em &quot;Abrir Scanner&quot;</li>
@@ -50,13 +50,13 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="bg-white p-6 sm:p-8 rounded-lg shadow-lg">
+            <div className="bg-card p-6 sm:p-8 rounded-lg shadow-lg">
               <div className="text-center mb-4 sm:mb-6">
                 <div className="flex justify-center mb-3 sm:mb-4">
                   <Search className="w-12 h-12 sm:w-16 sm:h-16 text-primary" />
                 </div>
                 <h2 className="text-xl sm:text-2xl font-semibold mb-2">Pesquise o Equipamento</h2>
-                <p className="text-sm sm:text-base text-gray-600">
+                <p className="text-sm sm:text-base text-muted-foreground">
                   Se o QR Code não estiver disponível, pesquise pelo nome ou localização
                 </p>
               </div>
@@ -103,10 +103,10 @@ export default function HomePage() {
           </div>
         </div> */}
 
-          <div className="mt-8 text-center text-sm text-gray-500">
+          <div className="mt-8 text-center text-sm text-muted-foreground">
             <p>
               Acesso administrativo:{" "}
-              <Link href="/admin" className="text-blue-600 hover:underline">
+              <Link href="/admin" className="text-primary hover:underline">
                 Dashboard Admin
               </Link>
             </p>

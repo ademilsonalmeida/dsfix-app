@@ -48,18 +48,18 @@ export default function SolicitarPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-4 sm:py-8 px-4">
+    <div className="min-h-screen bg-muted py-4 sm:py-8 px-4">
       <div className="max-w-4xl mx-auto">
         <div className="mb-6 sm:mb-8">
           <h1 className="text-2xl sm:text-3xl font-bold mb-2">Solicitar Manutenção</h1>
-          <p className="text-sm sm:text-base text-gray-600">
+          <p className="text-sm sm:text-base text-muted-foreground">
             Pesquise o equipamento e descreva o problema
           </p>
         </div>
 
         {!selectedEquipamento ? (
           <>
-            <div className="bg-white p-6 rounded-lg shadow mb-6">
+            <div className="bg-card p-6 rounded-lg shadow mb-6">
               <form onSubmit={handleSearch} className="space-y-4">
                 <div>
                   <Label htmlFor="search">Pesquisar Equipamento</Label>
@@ -76,32 +76,32 @@ export default function SolicitarPage() {
                       {searching ? "Pesquisando..." : "Pesquisar"}
                     </Button>
                   </div>
-                  <p className="text-sm text-gray-500 mt-2">
+                  <p className="text-sm text-muted-foreground mt-2">
                     Ex: &quot;Ar Condicionado&quot;, &quot;Sala 02&quot;, &quot;EQ-001&quot;
                   </p>
                 </div>
 
-                {error && <div className="text-red-600 text-sm bg-red-50 p-3 rounded">{error}</div>}
+                {error && <div className="text-destructive text-sm bg-destructive/10 p-3 rounded">{error}</div>}
               </form>
             </div>
 
             {results.length > 0 && (
-              <div className="bg-white p-6 rounded-lg shadow">
+              <div className="bg-card p-6 rounded-lg shadow">
                 <h2 className="text-xl font-semibold mb-4">Resultados ({results.length})</h2>
                 <div className="grid gap-4">
                   {results.map((equipamento) => (
                     <div
                       key={equipamento.id}
-                      className="border rounded-lg p-4 hover:border-blue-500 transition-colors cursor-pointer"
+                      className="border rounded-lg p-4 hover:border-primary transition-colors cursor-pointer"
                       onClick={() => setSelectedEquipamento(equipamento)}
                     >
                       <div className="flex justify-between items-start mb-2">
                         <h3 className="font-semibold text-lg">{equipamento.nome}</h3>
-                        <span className="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">
+                        <span className="text-xs bg-primary/10 text-primary px-2 py-1 rounded">
                           {equipamento.codigo}
                         </span>
                       </div>
-                      <div className="text-sm text-gray-600 space-y-1">
+                      <div className="text-sm text-muted-foreground space-y-1">
                         <p>
                           <strong>Local:</strong> {equipamento.local}
                         </p>
@@ -109,7 +109,7 @@ export default function SolicitarPage() {
                           <strong>Categoria:</strong> {equipamento.categoria}
                         </p>
                         {equipamento.observacoes && (
-                          <p className="text-gray-500">{equipamento.observacoes}</p>
+                          <p className="text-muted-foreground">{equipamento.observacoes}</p>
                         )}
                       </div>
                       <Button variant="outline" className="w-full mt-3">
@@ -122,7 +122,7 @@ export default function SolicitarPage() {
             )}
           </>
         ) : (
-          <div className="bg-white p-6 rounded-lg shadow">
+          <div className="bg-card p-6 rounded-lg shadow">
             <div className="mb-6">
               <Button
                 variant="outline"
@@ -138,7 +138,7 @@ export default function SolicitarPage() {
         )}
 
         <div className="mt-6 text-center">
-          <Link href="/" className="text-blue-600 hover:underline">
+          <Link href="/" className="text-primary hover:underline">
             Voltar para página inicial
           </Link>
         </div>

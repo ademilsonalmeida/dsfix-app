@@ -41,11 +41,11 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
-      <div className="max-w-md w-full space-y-6 sm:space-y-8 p-6 sm:p-8 bg-white rounded-lg shadow-md">
+    <div className="min-h-screen flex items-center justify-center bg-muted px-4">
+      <div className="max-w-md w-full space-y-6 sm:space-y-8 p-6 sm:p-8 bg-card rounded-lg shadow-md">
         <div className="text-center">
           <h2 className="text-2xl sm:text-3xl font-bold">DSFix Admin</h2>
-          <p className="mt-2 text-xs sm:text-sm text-gray-600">
+          <p className="mt-2 text-xs sm:text-sm text-muted-foreground">
             Faça login para acessar o painel administrativo
           </p>
         </div>
@@ -80,7 +80,7 @@ export default function LoginPage() {
           </div>
 
           {error && (
-            <div className="text-red-600 text-sm bg-red-50 p-3 rounded">
+            <div className="text-destructive text-sm bg-destructive/10 p-3 rounded">
               {error}
             </div>
           )}

@@ -29,10 +29,10 @@ interface RequestsListProps {
 export function RequestsList({ requests, onRequestClick }: RequestsListProps) {
   const getStatusBadge = (status: string) => {
     const colors = {
-      PENDENTE: "bg-blue-100 text-blue-800 border-blue-300",
-      EM_ANDAMENTO: "bg-yellow-100 text-yellow-800 border-yellow-300",
-      FINALIZADO: "bg-green-100 text-green-800 border-green-300",
-      CANCELADO: "bg-red-100 text-red-800 border-red-300",
+      PENDENTE: "bg-primary/10 text-primary border-primary/20",
+      EM_ANDAMENTO: "bg-accent text-accent-foreground border-border",
+      FINALIZADO: "bg-secondary text-secondary-foreground border-border",
+      CANCELADO: "bg-destructive/10 text-destructive border-destructive/20",
     };
 
     const colorClass = colors[status as keyof typeof colors] || colors.PENDENTE;
@@ -45,9 +45,9 @@ export function RequestsList({ requests, onRequestClick }: RequestsListProps) {
 
   const getUrgenciaBadge = (urgencia: string) => {
     const colors = {
-      ALTA: "bg-red-100 text-red-800 border-red-300",
-      MEDIA: "bg-orange-100 text-orange-800 border-orange-300",
-      BAIXA: "bg-gray-100 text-gray-800 border-gray-300",
+      ALTA: "bg-destructive/10 text-destructive border-destructive/20",
+      MEDIA: "bg-accent text-accent-foreground border-border",
+      BAIXA: "bg-muted text-muted-foreground border-border",
     };
 
     const colorClass = colors[urgencia as keyof typeof colors] || colors.MEDIA;
@@ -60,7 +60,7 @@ export function RequestsList({ requests, onRequestClick }: RequestsListProps) {
 
   if (requests.length === 0) {
     return (
-      <div className="text-center py-12 text-gray-500">
+      <div className="text-center py-12 text-muted-foreground">
         <p className="text-lg">Nenhuma solicitação encontrada</p>
       </div>
     );
@@ -68,48 +68,48 @@ export function RequestsList({ requests, onRequestClick }: RequestsListProps) {
 
   return (
     <div className="overflow-x-auto">
-      <table className="min-w-full divide-y divide-gray-200">
-        <thead className="bg-gray-50">
+      <table className="min-w-full divide-y divide-border">
+        <thead className="bg-muted">
           <tr>
-            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
               Número
             </th>
-            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
               Solicitante
             </th>
-            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
               Equipamento
             </th>
-            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
               Urgência
             </th>
-            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
               Status
             </th>
-            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
               Responsável
             </th>
-            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
               Data
             </th>
-            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
               Ações
             </th>
           </tr>
         </thead>
-        <tbody className="bg-white divide-y divide-gray-200">
+        <tbody className="bg-card divide-y divide-border">
           {requests.map((request) => (
-            <tr key={request.id} className="hover:bg-gray-50">
-              <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+            <tr key={request.id} className="hover:bg-muted">
+              <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-card-foreground">
                 {request.numero}
               </td>
-              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+              <td className="px-6 py-4 whitespace-nowrap text-sm text-card-foreground">
                 <div>
                   <div className="font-medium">{request.solicitanteNome}</div>
-                  <div className="text-gray-500">{request.solicitanteDepartamento}</div>
+                  <div className="text-muted-foreground">{request.solicitanteDepartamento}</div>
                 </div>
               </td>
-              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+              <td className="px-6 py-4 whitespace-nowrap text-sm text-card-foreground">
                 {request.equipamento?.nome || "-"}
               </td>
               <td className="px-6 py-4 whitespace-nowrap text-sm">
@@ -118,10 +118,10 @@ export function RequestsList({ requests, onRequestClick }: RequestsListProps) {
               <td className="px-6 py-4 whitespace-nowrap text-sm">
                 {getStatusBadge(request.status)}
               </td>
-              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+              <td className="px-6 py-4 whitespace-nowrap text-sm text-card-foreground">
                 {request.responsavel?.nome || "-"}
               </td>
-              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+              <td className="px-6 py-4 whitespace-nowrap text-sm text-muted-foreground">
                 {format(new Date(request.criadoEm), "dd/MM/yyyy HH:mm", { locale: ptBR })}
               </td>
               <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">

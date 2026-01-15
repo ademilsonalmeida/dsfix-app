@@ -49,7 +49,7 @@ export function EquipmentList({ equipamentos, onDeactivate }: EquipmentListProps
 
   if (equipamentos.length === 0) {
     return (
-      <div className="text-center py-12 text-gray-500">
+      <div className="text-center py-12 text-muted-foreground">
         <p className="text-lg">Nenhum equipamento encontrado</p>
         <Link href="/admin/equipamentos/novo">
           <Button className="mt-4">Cadastrar Primeiro Equipamento</Button>
@@ -61,51 +61,51 @@ export function EquipmentList({ equipamentos, onDeactivate }: EquipmentListProps
   return (
     <div className="overflow-x-auto -mx-4 sm:mx-0">
       <div className="inline-block min-w-full align-middle">
-        <table className="min-w-full divide-y divide-gray-200">
-          <thead className="bg-gray-50">
+        <table className="min-w-full divide-y divide-border">
+          <thead className="bg-muted">
             <tr>
-              <th className="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">
+              <th className="px-3 sm:px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider whitespace-nowrap">
                 Código
               </th>
-              <th className="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">
+              <th className="px-3 sm:px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider whitespace-nowrap">
                 Nome
               </th>
-              <th className="hidden md:table-cell px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">
+              <th className="hidden md:table-cell px-3 sm:px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider whitespace-nowrap">
                 Categoria
               </th>
-              <th className="hidden lg:table-cell px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">
+              <th className="hidden lg:table-cell px-3 sm:px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider whitespace-nowrap">
                 Local
               </th>
-              <th className="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">
+              <th className="px-3 sm:px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider whitespace-nowrap">
                 Status
               </th>
-              <th className="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">
+              <th className="px-3 sm:px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider whitespace-nowrap">
                 Ações
               </th>
             </tr>
           </thead>
-          <tbody className="bg-white divide-y divide-gray-200">
+          <tbody className="bg-card divide-y divide-border">
             {equipamentos.map((equipamento) => (
-              <tr key={equipamento.id} className={equipamento.ativo ? "hover:bg-gray-50" : "bg-gray-100"}>
-                <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap text-xs sm:text-sm font-medium text-gray-900">
+              <tr key={equipamento.id} className={equipamento.ativo ? "hover:bg-muted" : "bg-muted/50"}>
+                <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap text-xs sm:text-sm font-medium text-card-foreground">
                   {equipamento.codigo}
                 </td>
-                <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap text-xs sm:text-sm text-gray-900">
+                <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap text-xs sm:text-sm text-card-foreground">
                   {equipamento.nome}
                 </td>
-                <td className="hidden md:table-cell px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap text-xs sm:text-sm text-gray-900">
+                <td className="hidden md:table-cell px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap text-xs sm:text-sm text-card-foreground">
                   {equipamento.categoria}
                 </td>
-                <td className="hidden lg:table-cell px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap text-xs sm:text-sm text-gray-500">
+                <td className="hidden lg:table-cell px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap text-xs sm:text-sm text-muted-foreground">
                   {equipamento.local}
                 </td>
                 <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap text-xs sm:text-sm">
                   {equipamento.ativo ? (
-                    <span className="inline-flex items-center rounded-full border px-2 sm:px-2.5 py-0.5 text-xs font-semibold bg-green-100 text-green-800 border-green-300">
+                    <span className="inline-flex items-center rounded-full border px-2 sm:px-2.5 py-0.5 text-xs font-semibold bg-secondary text-secondary-foreground border-border">
                       Ativo
                     </span>
                   ) : (
-                    <span className="inline-flex items-center rounded-full border px-2 sm:px-2.5 py-0.5 text-xs font-semibold bg-gray-100 text-gray-800 border-gray-300">
+                    <span className="inline-flex items-center rounded-full border px-2 sm:px-2.5 py-0.5 text-xs font-semibold bg-muted text-muted-foreground border-border">
                       Inativo
                     </span>
                   )}
