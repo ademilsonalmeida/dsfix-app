@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import Link from "next/link";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -80,19 +81,18 @@ export default function LoginPage() {
           </div>
 
           {error && (
-            <div className="text-destructive text-sm bg-destructive/10 p-3 rounded">
-              {error}
-            </div>
+            <div className="text-destructive text-sm bg-destructive/10 p-3 rounded">{error}</div>
           )}
 
-          <Button
-            type="submit"
-            className="w-full"
-            disabled={loading}
-          >
+          <Button type="submit" className="w-full" disabled={loading}>
             {loading ? "Entrando..." : "Entrar"}
           </Button>
         </form>
+        <div className="mt-6 text-center">
+          <Link href="/" className="text-primary hover:underline">
+            Voltar para página inicial
+          </Link>
+        </div>
       </div>
     </div>
   );

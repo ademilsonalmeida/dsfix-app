@@ -64,7 +64,7 @@ export default function EditarEquipamentoPage({ params }: PageProps) {
   }
 
   return (
-    <div className="min-h-screen p-4 sm:p-6 lg:p-8 bg-background">
+    <div className="min-h-screen p-4 sm:p-6 lg:p-8 bg-muted">
       <div className="max-w-3xl mx-auto">
         <div className="mb-6 sm:mb-8">
           <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Editar Equipamento</h1>
@@ -73,7 +73,7 @@ export default function EditarEquipamentoPage({ params }: PageProps) {
           </p>
         </div>
 
-        <Card>
+        <Card className="border">
           <CardHeader>
             <CardTitle>Dados do Equipamento</CardTitle>
           </CardHeader>

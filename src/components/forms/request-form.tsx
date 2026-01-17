@@ -96,7 +96,7 @@ export default function RequestForm({ equipamento }: RequestFormProps) {
   return (
     <form onSubmit={handleSubmit}>
       <div className="space-y-6">
-        <div className="bg-blue-50 p-4 rounded-lg">
+        <div className="bg-card border p-6 rounded-lg shadow mb-6">
           <h3 className="font-semibold mb-2">Equipamento Selecionado</h3>
           <p className="text-sm">
             <strong>Nome:</strong> {equipamento.nome}
@@ -173,7 +173,7 @@ export default function RequestForm({ equipamento }: RequestFormProps) {
           </select>
         </div>
 
-        <div>
+        <div className="flex flex-col">
           <Label>Foto do Problema (opcional)</Label>
           {photoUrl ? (
             <div className="mt-2 relative inline-block">
@@ -187,7 +187,7 @@ export default function RequestForm({ equipamento }: RequestFormProps) {
                 variant="destructive"
                 size="sm"
                 onClick={removePhoto}
-                className="absolute top-2 right-2"
+                className="absolute top-2 left-2"
               >
                 <X className="w-4 h-4" />
               </Button>

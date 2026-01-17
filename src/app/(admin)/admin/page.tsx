@@ -5,11 +5,16 @@ import { useEffect, useState, useCallback } from "react";
 import { RequestsList } from "@/components/admin/requests-list";
 import { RequestFilters } from "@/components/admin/request-filters";
 import { RequestDetail } from "@/components/admin/request-detail";
-import { getRequests, getRequestDetail, getAdminUsers, type RequestFilters as Filters } from "@/lib/actions/requests";
+import {
+  getRequests,
+  getRequestDetail,
+  getAdminUsers,
+  type RequestFilters as Filters,
+} from "@/lib/actions/requests";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { Package, LogOut } from "lucide-react";
+import { Package, LogOut, Home } from "lucide-react";
 
 interface Request {
   id: string;
@@ -60,7 +65,7 @@ export default function AdminDashboard() {
   const [selectedRequest, setSelectedRequest] = useState<RequestDetail | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [filters, setFilters] = useState<Filters>({});
-  
+
   // Stats
   const [stats, setStats] = useState({
     pendente: 0,
@@ -167,11 +172,16 @@ export default function AdminDashboard() {
     <div className="min-h-screen p-4 sm:p-6 lg:p-8 bg-muted">
       <div className="max-w-7xl mx-auto">
         <div className="mb-6 sm:mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-          <div>
-            <h1 className="text-2xl sm:text-3xl font-bold">Dashboard Admin</h1>
-            <p className="text-sm sm:text-base text-muted-foreground mt-2">
-              Bem-vindo{session?.user?.name ? `, ${session.user.name}` : ""}!
-            </p>
+          <div className="flex">
+            <Link href="/" className="sm:w-auto mr-4 flex items-center">
+              <Home className="w-8 h-8 text-primary" />
+            </Link>
+            <div>
+              <h1 className="text-2xl sm:text-3xl font-bold">Dashboard Admin</h1>
+              <p className="text-sm sm:text-base text-muted-foreground mt-2">
+                Bem-vindo{session?.user?.name ? `, ${session.user.name}` : ""}!
+              </p>
+            </div>
           </div>
           <Button
             variant="outline"
@@ -199,7 +209,9 @@ export default function AdminDashboard() {
               <CardTitle className="text-base sm:text-lg">Em Andamento</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-2xl sm:text-3xl font-bold text-accent-foreground">{stats.emAndamento}</p>
+              <p className="text-2xl sm:text-3xl font-bold text-accent-foreground">
+                {stats.emAndamento}
+              </p>
             </CardContent>
           </Card>
 
@@ -221,7 +233,10 @@ export default function AdminDashboard() {
           <CardContent>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
               <Link href="/admin/equipamentos">
-                <Button variant="outline" className="w-full h-16 sm:h-20 flex flex-col items-center justify-center gap-2">
+                <Button
+                  variant="outline"
+                  className="w-full h-16 sm:h-20 flex flex-col items-center justify-center gap-2"
+                >
                   <Package className="w-6 h-6 sm:w-8 sm:h-8 text-primary" />
                   <span className="text-sm sm:text-base font-semibold">Gerenciar Equipamentos</span>
                 </Button>
@@ -251,10 +266,7 @@ export default function AdminDashboard() {
                 <p className="text-muted-foreground">Carregando solicitações...</p>
               </div>
             ) : (
-              <RequestsList
-                requests={filteredRequests}
-                onRequestClick={handleRequestClick}
-              />
+              <RequestsList requests={filteredRequests} onRequestClick={handleRequestClick} />
             )}
           </CardContent>
         </Card>

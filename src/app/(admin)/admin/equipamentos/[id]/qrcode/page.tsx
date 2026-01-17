@@ -70,14 +70,12 @@ export default function QRCodePage({ params }: PageProps) {
   }
 
   return (
-    <div className="min-h-screen p-4 sm:p-6 lg:p-8 bg-background">
+    <div className="min-h-screen p-4 sm:p-6 lg:p-8 bg-muted">
       <div className="max-w-2xl mx-auto">
         <div className="mb-6 sm:mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 print:hidden">
           <div>
             <h1 className="text-2xl sm:text-3xl font-bold text-foreground">QR Code</h1>
-            <p className="text-sm sm:text-base text-muted-foreground mt-2">
-              {equipamento.nome}
-            </p>
+            <p className="text-sm sm:text-base text-muted-foreground mt-2">{equipamento.nome}</p>
           </div>
           <Button variant="outline" onClick={() => router.back()} className="w-full sm:w-auto">
             Voltar

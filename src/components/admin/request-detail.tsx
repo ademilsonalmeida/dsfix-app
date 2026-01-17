@@ -60,7 +60,7 @@ export function RequestDetail({ request, adminUsers, onClose, onUpdate }: Reques
 
   const handleStatusUpdate = async () => {
     if (newStatus === request.status) return;
-    
+
     setIsUpdating(true);
     try {
       const result = await updateRequestStatus(
@@ -69,7 +69,7 @@ export function RequestDetail({ request, adminUsers, onClose, onUpdate }: Reques
         session?.user?.id,
         observation || undefined
       );
-      
+
       if (result.success) {
         alert("Status atualizado com sucesso!");
         onUpdate();
@@ -88,7 +88,7 @@ export function RequestDetail({ request, adminUsers, onClose, onUpdate }: Reques
     setIsUpdating(true);
     try {
       const result = await assignResponsible(request.id, newResponsibleId || null);
-      
+
       if (result.success) {
         alert("Responsável atualizado com sucesso!");
         setResponsibleId(newResponsibleId);

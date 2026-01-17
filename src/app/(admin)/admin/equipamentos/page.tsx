@@ -91,39 +91,35 @@ export default function EquipamentosPage() {
   };
 
   return (
-    <div className="min-h-screen p-4 sm:p-6 lg:p-8 bg-background">
+    <div className="min-h-screen p-4 sm:p-6 lg:p-8 bg-muted">
       <div className="max-w-7xl mx-auto">
         <div className="mb-6 sm:mb-8">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
             <div>
-              <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Gerenciar Equipamentos</h1>
+              <h1 className="text-2xl sm:text-3xl font-bold text-foreground">
+                Gerenciar Equipamentos
+              </h1>
               <p className="text-sm sm:text-base text-muted-foreground mt-2">
                 Cadastre equipamentos e gere QR Codes
                 {session?.user?.name && <span className="ml-2">• {session.user.name}</span>}
               </p>
             </div>
-            <Button
-              variant="ghost"
-              onClick={() => signOut({ callbackUrl: "/admin/login" })}
-              className="w-full sm:w-auto"
-            >
-              <LogOut className="w-4 h-4 mr-2" />
-              Sair
-            </Button>
-          </div>
-          <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
-            <Link href="/admin" className="w-full sm:w-auto">
-              <Button variant="outline" className="w-full sm:w-auto">Voltar ao Dashboard</Button>
-            </Link>
-            <Link href="/admin/equipamentos/novo" className="w-full sm:w-auto">
-              <Button className="w-full sm:w-auto">Novo Equipamento</Button>
-            </Link>
+            <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+              <Link href="/admin" className="w-full sm:w-auto">
+                <Button variant="outline" className="w-full sm:w-auto">
+                  Voltar ao Dashboard
+                </Button>
+              </Link>
+              <Link href="/admin/equipamentos/novo" className="w-full sm:w-auto">
+                <Button className="w-full sm:w-auto">Novo Equipamento</Button>
+              </Link>
+            </div>
           </div>
         </div>
 
         {/* Stats Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
-          <Card>
+          <Card className="border">
             <CardHeader className="pb-3">
               <CardTitle className="text-base sm:text-lg">Total de Equipamentos</CardTitle>
             </CardHeader>
@@ -132,7 +128,7 @@ export default function EquipamentosPage() {
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="border">
             <CardHeader className="pb-3">
               <CardTitle className="text-base sm:text-lg">Equipamentos Ativos</CardTitle>
             </CardHeader>
@@ -141,7 +137,7 @@ export default function EquipamentosPage() {
             </CardContent>
           </Card>
 
-          <Card className="sm:col-span-2 lg:col-span-1">
+          <Card className="border sm:col-span-2 lg:col-span-1">
             <CardHeader className="pb-3">
               <CardTitle className="text-base sm:text-lg">Equipamentos Inativos</CardTitle>
             </CardHeader>
